@@ -1,0 +1,39 @@
+Questão 01
+Resposta: b) Y e, em seguida, Z.
+
+Como a vale 8, ele entra no primeiro if (a maior que 5). Em seguida testa se b é maior que 5, o que é falso, já que b vale 3. Em C, o else sempre se associa ao if mais próximo que ainda não tem par, então ele cai no else interno e imprime Y. Depois, como o último printf está fora da estrutura condicional, ele imprime Z.
+
+Questão 02
+Resposta: c) 5
+
+Como op vale 2, o switch pula direto para o case 2 e soma 2 em t (ficando t = 2). Como não existe um break nesse bloco, acontece o fall-through e a execução continua no case 3, somando mais 3 em t (ficando t = 5). Só aí encontra o break e sai do switch.
+
+Questão 05
+Resposta: d) 3 7
+
+Em C, a passagem de parâmetros padrão é por valor. Ou seja, a função troca recebe apenas cópias de x e y, invertendo os valores só nas variáveis locais a e b. Quando volta para a main, x e y continuam intactos com 3 e 7.
+
+Questão 06
+Resposta: a) 10
+
+A função vai somando n com o resultado da chamada anterior até chegar ao caso base (n menor ou igual a 1, que retorna 1). Abrindo as chamadas: f(4) = 4 + 3 + 2 + 1 = 10.
+
+Questão 10
+Resposta: c) 15
+
+O comando soma os elementos da diagonal secundária da matriz: m[0][2] vale 3, m[1][1] vale 5 e m[2][0] vale 7. Somando tudo: 3 + 5 + 7 = 15.
+
+Questão 11
+Resposta: b) 9 PROVA2026
+
+O strcat junta "2026" logo após "PROVA", deixando s como "PROVA2026". A função strlen conta apenas os caracteres úteis da string sem incluir o terminador nulo \0, então retorna 9.
+
+Questão 16
+Resposta: c) 1 9
+
+Em C, é possível atribuir uma struct diretamente a outra do mesmo tipo. O comando b = a; copia todos os campos de a para b, mas as duas continuam sendo variáveis independentes na memória. Assim, mudar b.x para 9 não afeta a.x, que continua valendo 1.
+
+Questão 17
+Resposta: d) 8
+
+Diferente da struct, todos os membros de uma union compartilham a mesma região de memória. Por isso, o tamanho dela é igual ao tamanho do seu maior campo. Aqui, char c[8] e double d ocupam 8 bytes e int i ocupa 4 bytes, então sizeof(Dado) resulta em 8.

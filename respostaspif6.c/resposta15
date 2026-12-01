@@ -1,0 +1,59 @@
+#include <stdio.h>
+
+int meuStrlen(char s[]);
+void inverte(char s[]);
+void removeChar(char s[], int pos);
+
+int main() {
+    char texto[100];
+    int pos;
+
+    printf("Digite uma string: ");
+    scanf(" %99[^\n]", texto);
+
+    printf("Tamanho (meuStrlen): %d\n", meuStrlen(texto));
+
+    inverte(texto);
+    printf("String invertida: %s\n", texto);
+
+    printf("Digite a posicao do caractere a remover (0 a %d): ", meuStrlen(texto) - 1);
+    scanf("%d", &pos);
+
+    removeChar(texto, pos);
+    printf("Apos remover o caractere: %s\n", texto);
+
+    return 0;
+}
+
+int meuStrlen(char s[]) {
+    int tam = 0;
+    while (s[tam] != '\0') {
+        tam++;
+    }
+    return tam;
+}
+
+void inverte(char s[]) {
+    int i = 0, j = meuStrlen(s) - 1;
+    char aux;
+
+    while (i < j) {
+        aux = s[i];
+        s[i] = s[j];
+        s[j] = aux;
+        i++;
+        j--;
+    }
+}
+
+void removeChar(char s[], int pos) {
+    int i, tam = meuStrlen(s);
+
+    if (pos < 0 || pos >= tam) {
+        return;
+    }
+
+    for (i = pos; i < tam; i++) {
+        s[i] = s[i + 1];
+    }
+}

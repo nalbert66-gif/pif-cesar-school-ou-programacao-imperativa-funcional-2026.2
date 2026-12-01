@@ -1,0 +1,26 @@
+#include <stdio.h>
+
+int main() {
+    int dmes[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    int dia, mes, i, diasCorridos = 0, faltam;
+
+    printf("Digite o dia e o mes (ex: 15 3): ");
+    scanf("%d %d", &dia, &mes);
+
+    if (mes < 1 || mes > 12 || dia < 1 || dia > dmes[mes - 1]) {
+        printf("Data invalida.\n");
+        return 1;
+    }
+
+    for (i = 0; i < mes - 1; i++) {
+        diasCorridos += dmes[i];
+    }
+    diasCorridos += dia;
+
+    faltam = 365 - diasCorridos;
+
+    printf("Dias corridos desde 1o de janeiro: %d\n", diasCorridos);
+    printf("Dias que faltam para o fim do ano: %d\n", faltam);
+
+    return 0;
+}

@@ -1,0 +1,59 @@
+#include <stdio.h>
+
+typedef enum {
+    INTEIRO = 1,
+    REAL,
+    CARACTERE
+} TipoDado;
+
+typedef union {
+    int i;
+    float f;
+    char c;
+} Valor;
+
+typedef struct {
+    TipoDado tipo;
+    Valor val;
+} Registro;
+
+int main() {
+    Registro regs[3];
+    int i, op;
+
+    for (i = 0; i < 3; i++) {
+        printf("--- Registro %d ---\n", i + 1);
+        printf("Escolha o tipo (1-Inteiro, 2-Real, 3-Caractere): ");
+        scanf("%d", &op);
+        regs[i].tipo = (TipoDado)op;
+
+        if (regs[i].tipo == INTEIRO) {
+            printf("Digite o valor inteiro: ");
+            scanf("%d", ®s[i].val.i);
+        } else if (regs[i].tipo == REAL) {
+            printf("Digite o valor real: ");
+            scanf("%f", ®s[i].val.f);
+        } else if (regs[i].tipo == CARACTERE) {
+            printf("Digite o caractere: ");
+            scanf(" %c", ®s[i].val.c);
+        }
+    }
+
+    printf("\nRegistros armazenados:\n");
+    for (i = 0; i < 3; i++) {
+        printf("Registro %d: ", i + 1);
+        if (regs[i].tipo == INTEIRO) {
+            printf("%d (int)\n", regs[i].val.i);
+        } else if (regs[i].tipo == REAL) {
+            printf("%.2f (float)\n", regs[i].val.f);
+        } else if (regs[i].tipo == CARACTERE) {
+            printf("%c (char)\n", regs[i].val.c);
+        } else {
+            printf("Tipo invalido\n");
+        }
+    }
+
+    printf("\nsizeof(Valor) = %lu bytes\n", (unsigned long)sizeof(Valor));
+
+    return 0;
+}
